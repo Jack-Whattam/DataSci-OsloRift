@@ -1,6 +1,6 @@
 import matplotlib.pyplot as plt
 import numpy as np
-import tasplot
+#import tasplot
 import textwrap
 from scipy.interpolate import make_interp_spline
 import scipy.spatial
@@ -260,7 +260,7 @@ def Hughes1972_axes(ax):
 
 def Alteration_Plot_axes():
     """Create axes and labels for alteration diagram subplots""" 
-    fig, [[ax1, ax2, ax3], [ax4, ax5, ax6]] = plt.subplots(nrows=2, ncols=3, figsize=(15, 10))
+    fig, [[ax1, ax2, ax3], [ax4, ax5, ax6]] = plt.subplots(nrows=2, ncols=3, figsize=(8, 5))
 
     # Line data for Hughes alteration plot
     x = np.array([4.027, 9.839, 11.988, 14.035, 18.448, 23.861, 28.646, 32.176, 35.13, 37.508, 38.937])
@@ -288,23 +288,26 @@ def Alteration_Plot_axes():
     for ax, x_label, y_label in zip(axes, x_labels, y_labels):
         ax.set_xlabel('', fontproperties=font)  # Clear existing labels
         ax.set_ylabel('', fontproperties=font)
-
         # Annotate for X-axis labels
-        ax.annotate(x_label, xy=(0.98, 0.015), xycoords='axes fraction', ha='right', va='bottom', fontproperties=font, fontsize=10)
-
+        ax.annotate(x_label, xy=(0.98, 0.015), xycoords='axes fraction', ha='right', va='bottom', fontproperties=font, fontsize=7)
         # Annotate for Y-axis labels
-        ax.annotate(y_label, xy=(0.015, 0.98), xycoords='axes fraction', ha='left', va='top', fontproperties=font, fontsize=10)
+        ax.annotate(y_label, xy=(0.015, 0.98), xycoords='axes fraction', ha='left', va='top', fontproperties=font, fontsize=7)
 
     # Customize tick parameters to use the Google font
     for ax in axes:
-        ax.tick_params(axis='both', direction='out', width=1, length=4, right=False, labelsize=15)
-        ax.tick_params(axis='both', which='minor', direction='in', width=1, length=1, right=False)
         # Set the font for ticks using the loaded font properties
         for tick in ax.get_xticklabels():
             tick.set_fontproperties(font)  # Set font for x-ticks
         for tick in ax.get_yticklabels():
             tick.set_fontproperties(font)  # Set font for y-ticks
-    
+        ax.spines['top'].set_linewidth(0.4)
+        ax.spines['right'].set_linewidth(0.4)
+        ax.spines['bottom'].set_linewidth(0.4)
+        ax.spines['left'].set_linewidth(0.4)
+        ax.tick_params(axis='both', direction='in', width=1, length=3, right=False, labelsize=7)
+        ax.tick_params(axis='both', which='minor', direction='in', width=0.75, length=1.5, right=False)
+
+
     # Set axis limits
     ax1.set_xlim(0, 0.6)
     ax2.set_xlim(0, 14)
@@ -321,9 +324,9 @@ def Alteration_Plot_axes():
     ax6.set_ylim(0, 100)
 
     # Use the wrap_text function to wrap text before displaying it
-    ax3.text(14, 12, wrap_text('Na-meta-somatism', 8))
-    ax3.text(55, 12, wrap_text('Weakly altered', 8))
-    ax3.text(70, 7, wrap_text('K-meta-somatism', 8))
+    ax3.text(14, 12, wrap_text('Na-meta-somatism', 6), fontproperties=font, fontsize=7)
+    ax3.text(55, 12, wrap_text('Weakly altered', 6), fontproperties=font, fontsize=7)
+    ax3.text(70, 7, wrap_text('K-meta-somatism', 6), fontproperties=font, fontsize=7)
 
     # Return the axes for further customization or data plotting if needed
     return fig, (ax1, ax2, ax3, ax4, ax5, ax6)

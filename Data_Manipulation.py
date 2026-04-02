@@ -15,7 +15,7 @@ def Alteration_Ratios(df):
 
     # Define necessary constants
     ree_columns = ['La', 'Ce', 'Pr', 'Nd', 'Sm', 'Eu', 'Gd', 'Tb', 'Dy', 'Ho', 'Er', 'Tm', 'Yb', 'Lu']
-    required_columns = ['Al2O3', 'CaO', 'Na2O', 'K2O', 'Zr'] + ree_columns
+    required_columns = ['Al2O3', 'CaO', 'Na2O', 'K2O', 'MgO', 'Fe2O3(T)' 'Zr'] + ree_columns
 
     def ensure_column(df, columns):
         """Ensure all required columns are present or create them with NaN."""
