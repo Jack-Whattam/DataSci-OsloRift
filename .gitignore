@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Desktop / editor clutter
+.directory
+.vscode/
+
+# Large third-party colour map bundle (cmcrameri provides these in Python).
+# Kept locally and in the 2026-12-02 backup; not needed in the repo.
+ScientificColourMaps7/
+
+# Data and figures live outside the repo, in ../Geochem_Data (see oslogeo/config.py)
+*.xlsx
+*.xls
+*.ods
+*.bak
