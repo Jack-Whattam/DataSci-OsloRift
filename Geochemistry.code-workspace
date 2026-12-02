@@ -4,5 +4,8 @@
 			"path": "."
 		}
 	],
-	"settings": {}
+	"settings": {
+		"python.defaultInterpreterPath": "/home/kdetest/.venv/GeoChem/bin/python",
+		"python.terminal.activateEnvironment": false
+	}
 }
